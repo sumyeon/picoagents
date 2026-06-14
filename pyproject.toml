@@ -1,0 +1,11 @@
+[project]
+name = "designing-multiagent-systems"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=0.73.0",
+    "dotenv>=0.9.9",
+    "picoagents[rag]>=0.4.0",
+]

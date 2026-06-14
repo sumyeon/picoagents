@@ -6,6 +6,7 @@ Demonstrates the three middleware examples from the book.
 import asyncio
 import os
 import re
+import dotenv
 
 from picoagents import (
     Agent,
@@ -14,12 +15,16 @@ from picoagents import (
     PIIRedactionMiddleware,
     RateLimitMiddleware,
 )
-from picoagents.llm import AzureOpenAIChatCompletionClient
+from picoagents.llm import AzureOpenAIChatCompletionClient, OpenAIChatCompletionClient
 
-model_client = AzureOpenAIChatCompletionClient(
-    model="gpt-4.1-mini", azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"]
-)
+dotenv.load_dotenv()
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
+
+# model_client = AzureOpenAIChatCompletionClient(
+#     model="gpt-4.1-mini", azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"]
+# )
+model_client=OpenAIChatCompletionClient(model="gpt-4.1-mini", api_key=OPENAI_API_KEY)
 
 class SecurityMiddleware(BaseMiddleware):
     """Blocks malicious input before it reaches the model."""

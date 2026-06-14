@@ -8,9 +8,15 @@ Run standalone: python examples/agents/basic-agent.py
 Or discover via: picoagentsui --dir examples/agents
 """
 
+import os
+import dotenv
 import asyncio
 
+
 from picoagents import Agent, OpenAIChatCompletionClient
+
+dotenv.load_dotenv()
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
 
 def get_weather(location: str) -> str:
@@ -31,7 +37,7 @@ agent = Agent(
     name="basic_assistant",
     description="A helpful assistant with weather and calculator tools",
     instructions="You are a helpful assistant with access to weather and calculation tools. Use them when appropriate.",
-    model_client=OpenAIChatCompletionClient(model="gpt-4.1-mini"),
+    model_client=OpenAIChatCompletionClient(model="gpt-4.1-mini", api_key=OPENAI_API_KEY),
     tools=[get_weather, calculate],
     example_tasks=[
         "What's the weather in San Francisco?",

@@ -5,6 +5,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 CLAUDE.md
+AGENTS.md
 *.DS_Store
 checkpoints/*
 */work_dir
@@ -15,7 +16,9 @@ chainlit.md
 /data*
 .run_samples.sh
 tests/test_fresh_install.sh
-
+.venv
+.venv/*
+uv.lock
 
 test_fresh_install.sh
 
