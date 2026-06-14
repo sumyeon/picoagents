@@ -16,12 +16,20 @@ Prerequisites:
 
 import asyncio
 import os
+import dotenv
+
+dotenv.load_dotenv()
+AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT")
+AZURE_OPENAI_API_KEY = os.getenv("AZURE_OPENAI_API_KEY")
+
 from typing import List
 
 from pydantic import BaseModel, Field
 
 from agent_framework import ChatOptions
-from agent_framework.azure import AzureOpenAIChatClient
+# from agent_framework.azure import AzureOpenAIChatClient
+# 확인한 올바른 클래스 이름으로 변경합니다. (예: AzureOpenAIClient)
+from agent_framework.azure import AzureOpenAIClient 
 
 
 class PersonInfo(BaseModel):
@@ -38,7 +46,8 @@ async def main():
     print("=== Structured Output Example (Agent Framework) ===\n")
 
     # Create Azure client
-    client = AzureOpenAIChatClient(
+    # client = AzureOpenAIChatClient(
+    client = AzureOpenAIClient( # 임포트한 이름과 동일하게 수정
         deployment_name=os.environ.get(
             "AZURE_OPENAI_CHAT_DEPLOYMENT_NAME", "gpt-4.1-mini"
         ),

@@ -31,13 +31,13 @@ async def list_memory_example():
 
     # Create Azure client
     try:
-        # model_client = AzureOpenAIChatCompletionClient(
-        #     azure_deployment="gpt-4.1-mini",
-        #     azure_endpoint=os.environ.get(
-        #         "AZURE_OPENAI_ENDPOINT", "https://your-endpoint.openai.azure.com/"
-        #     ),
-        # )
-        model_client=OpenAIChatCompletionClient(model="gpt-4.1-mini", api_key=OPENAI_API_KEY)
+        model_client = AzureOpenAIChatCompletionClient(
+            azure_deployment="gpt-4.1-mini",
+            azure_endpoint=os.environ.get(
+                "AZURE_OPENAI_ENDPOINT", "https://agent-new-resource.services.ai.azure.com/api/projects/agent-new/openai/v1/responses"
+            ),
+        )
+        #model_client=OpenAIChatCompletionClient(model="gpt-4.1-mini", api_key=OPENAI_API_KEY)
     except Exception as e:
         print(f"Azure client setup failed: {e}")
         print("Make sure AZURE_OPENAI_ENDPOINT environment variable is set")
@@ -75,13 +75,13 @@ async def chromadb_example():
 
     # Create Azure client
     try:
-        # model_client = AzureOpenAIChatCompletionClient(
-        #     azure_deployment="gpt-4.1-mini",
-        #     azure_endpoint=os.environ.get(
-        #         "AZURE_OPENAI_ENDPOINT", "https://your-endpoint.openai.azure.com/"
-        #     ),
-        # )
-        model_client=OpenAIChatCompletionClient(model="gpt-4.1-mini", api_key=OPENAI_API_KEY)
+        model_client = AzureOpenAIChatCompletionClient(
+            azure_deployment="gpt-4.1-mini",
+            azure_endpoint=os.environ.get(
+                "AZURE_OPENAI_ENDPOINT", "https://azure.openai.endpoint/"
+            ),
+        )
+        #model_client=OpenAIChatCompletionClient(model="gpt-4.1-mini", api_key=OPENAI_API_KEY)
     except Exception as e:
         print(f"Azure client setup failed: {e}")
         print("Make sure AZURE_OPENAI_ENDPOINT environment variable is set")
